@@ -36,8 +36,8 @@
   Хост           main-vps
   IP             5.222.79.253  (Hetzner, Helsinki, CPX32)
   Панель         Coolify  →  https://coolify.ndx.com.ua
-  Проєкт         ndx
-  Додаток UUID   (заповнити після створення в Coolify)
+  Проєкт         ndx  (uuid lugspwbr4c5qgrhsnu2h0evb)
+  Додаток UUID   yvtym5wiybmjwtbwgmcf7ytr
   Stack          Next.js standalone (Dockerfile у корені)
   Порт усередині 3000
   Зовнішній вхід Traefik :80/:443 → контейнер :3000
