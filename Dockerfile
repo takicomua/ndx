@@ -2,7 +2,8 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+# Prefer ci; fall back if lock lagging optional native deps (emnapi)
+RUN npm ci || npm install
 
 FROM node:22-alpine AS builder
 WORKDIR /app
