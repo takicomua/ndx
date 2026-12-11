@@ -4,6 +4,8 @@ import { securityHeaders } from "./src/lib/security";
 const isProd = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
+  // Coolify / Docker production image (same pattern as NDXtrack)
+  output: "standalone",
   poweredByHeader: false,
   compress: true,
   reactStrictMode: true,
