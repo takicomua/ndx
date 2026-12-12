@@ -2,14 +2,18 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
+# Coolify/build often sets NODE_ENV=production → npm omits devDeps;
+# Tailwind PostCSS lives in devDependencies and is required for next build.
+ENV NODE_ENV=development
 # Prefer ci; fall back if lock lagging optional native deps (emnapi)
-RUN npm ci || npm install
+RUN npm ci --include=dev || npm install
 
 FROM node:22-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_ENV=production
 ARG NEXT_PUBLIC_CONTACT_TELEGRAM=https://t.me/ndxcom
 ENV NEXT_PUBLIC_CONTACT_TELEGRAM=$NEXT_PUBLIC_CONTACT_TELEGRAM
 RUN npm run build
